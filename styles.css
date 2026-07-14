@@ -1,0 +1,240 @@
+/* ESTILOS GLOBALES */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fdfbf9; /* Fondo general ultra claro y limpio */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #333333;
+}
+
+/* 1. MENÚ ANCLADO (STICKY NAVBAR) */
+.navbar {
+    position: fixed; /* Esto hace que el menú te siga al bajar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Sombra sutil inferior */
+    z-index: 1000; /* Se mantiene por encima de todo */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    box-sizing: border-box;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #111111;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #444444;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #96573e;
+}
+
+/* Iconos del menú derecho */
+.nav-icons {
+    display: flex;
+    gap: 20px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* COMPENSACIÓN DE ESPACIO POR EL MENÚ FIJO */
+.main-content {
+    margin-top: 75px; /* Evita que el menú tape el contenido de arriba */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 2. CABECERA DE "NUESTROS PRODUCTOS" */
+.header-productos {
+    width: 100%;
+    background-color: #fcf5ee; /* Color crema estético de tu imagen */
+    text-align: center;
+    padding: 50px 20px;
+    box-sizing: border-box;
+}
+
+.header-productos h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: #111111;
+    margin: 0 0 8px 0;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.header-productos p {
+    color: #777777;
+    font-size: 0.9rem;
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+/* 3. REJILLA DE PRODUCTOS REFINADA */
+.catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+    max-width: 1200px;
+    width: 100%;
+    padding: 50px 20px;
+    box-sizing: border-box;
+}
+
+/* Ajustes para pantallas más pequeñas */
+@media (max-width: 1024px) {
+    .catalogo-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 650px) {
+    .catalogo-grid { grid-template-columns: 1fr; }
+}
+
+/* 4. TARJETAS INTERACTIVAS ESTILO CROMIA */
+.card-container {
+    background-color: transparent;
+    height: 450px; /* Altura ideal para contener la foto y textos holgadamente */
+    perspective: 1000px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+/* Giro en Hover */
+.card-container:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+/* Propiedades comunes de ambas caras */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); /* Sombras muy suaves como tu ejemplo */
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+/* VISTA FRONTAL (Limpia, fondo blanco) */
+.card-front {
+    background-color: #ffffff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-front .img-box {
+    width: 100%;
+    height: 270px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.card-front img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Mantiene la proporción perfecta de tus fotos */
+}
+
+.info-frontal {
+    margin-top: 15px;
+    width: 100%;
+}
+
+.card-front h3 {
+    font-size: 1.15rem;
+    color: #2c2c2c;
+    margin: 0 0 8px 0;
+    font-weight: 600;
+}
+
+.card-front .precio {
+    color: #b36b6b; /* Tono rosa viejo/marrón elegante */
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* VISTA TRASERA (Fondo nude complementario) */
+.card-back {
+    background-color: #f7ede2; /* Tono beige sutil de fondo */
+    color: #4a3b32;
+    transform: rotateY(180deg);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-back h3 {
+    font-size: 1.25rem;
+    margin: 0 0 12px 0;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.card-back p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #5a4b41;
+    margin: 0 0 25px 0;
+    text-align: center;
+}
+
+/* Botón Estilizado */
+.btn-ver {
+    background-color: #fcf5ee;
+    color: #96573e;
+    border: 1px solid #e1d4c7;
+    padding: 10px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s;
+}
+
+.btn-ver:hover {
+    background-color: #96573e;
+    color: #ffffff;
+    border-color: #96573e;
+}
